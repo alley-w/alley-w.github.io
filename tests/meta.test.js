@@ -18,6 +18,11 @@ test('page has title, description, url and type preview tags', () => {
   assert.strictEqual(meta('name', 'twitter:card'), 'summary_large_image');
 });
 
+test('preview description is long enough for LinkedIn (100+ characters)', () => {
+  const d = meta('property', 'og:description');
+  assert.ok(d.length >= 100, `og:description is ${d.length} characters`);
+});
+
 test('preview image is an absolute link to a 1200x630 file in the repo', () => {
   const img = meta('property', 'og:image');
   assert.ok(img && img.startsWith(SITE), 'og:image must be an absolute URL on the site');
