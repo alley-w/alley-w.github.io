@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Alley Wu · AlleyOS</title>
+  <meta name="description" content="Alley Wu, Computer Science at UBC.">
+  <meta name="theme-color" content="#26252c">
+  <link rel="preload" href="public/pets/mochi/mochi-spritesheet.webp" as="image">
+  <link rel="stylesheet" href="styles.css?v=31">
+</head>
+<body>
+  <noscript>
+    <p class="noscript">This portfolio needs JavaScript for the iPad experience. <a href="https://github.com/alley-w">GitHub</a> · <a href="https://www.linkedin.com/in/alley-wu-585483379/">LinkedIn</a></p>
+  </noscript>
+
+  <div class="stage">
+    <div class="device">
+      <div class="screen" id="screen">
+
+        <!-- Wallpaper: "Night studio": dark stage, overhead beam, floor, and a warm spotlight that follows the pointer while locked -->
+        <div class="wallpaper studio" id="wallpaper" aria-hidden="true">
+          <div class="beam"></div>
+          <div class="floor"></div>
+          <div class="lock-skills">
+            <span style="--sx:9%;--sxp:17%;--sy:42%;--fs:26px">Python</span>
+            <span style="--sx:27%;--sy:52%;--fs:22px">SQL</span>
+            <span style="--sx:36%;--sy:37%;--fs:20px" class="wide-only">Java</span>
+            <span style="--sx:13%;--sy:61%;--fs:18px">Django</span>
+            <span style="--sx:30%;--sy:66%;--fs:16px" class="wide-only">REST APIs</span>
+            <span style="--sx:52%;--sy:17%;--fs:15px" class="wide-only">PowerShell</span>
+            <span style="--sx:64%;--sy:31%;--fs:22px">Machine learning</span>
+            <span style="--sx:79%;--sy:45%;--fs:19px">Data analysis</span>
+            <span style="--sx:66%;--sy:55%;--fs:17px" class="wide-only">Docker</span>
+            <span style="--sx:88%;--sy:61%;--fs:16px">Linux</span>
+          </div>
+        </div>
+
+        <header class="statusbar">
+          <span class="sb-time" id="sb-time">9:41</span>
+          <span class="sb-name">AlleyOS</span>
+          <span class="sb-right">
+            <button class="chip" id="guide-chip" type="button" hidden>Show guide</button>
+            <a class="chip chip-icon" id="lock-btn" href="#/lock" aria-label="Lock screen" hidden></a>
+          </span>
+        </header>
+
+        <!-- 1. LOCK SCREEN: Alley is the headline; the guide greets from the spotlight.
+             Tap empty space, swipe up, scroll, press ↑, or Enter on "Swipe up to explore" to unlock. -->
+        <section class="lock" id="lock" aria-labelledby="lock-name">
+          <div class="lock-you">
+            <p class="lock-label">Computer Science · UBC</p>
+            <h1 id="lock-name">Alley Wu</h1>
+          </div>
+          <div class="lock-clock" aria-hidden="true">
+            <div class="lock-date" id="lock-date">Wednesday, December 2</div>
+            <div class="lock-time" id="lock-time">9:41</div>
+          </div>
+          <nav class="lock-actions" aria-label="Start here">
+            <a class="lock-btn primary" href="#/projects">See projects</a>
+            <a class="lock-btn" href="#/resume">Resume</a>
+            <a class="lock-btn" href="#/about">About Alley</a>
+          </nav>
+          <button class="swipe-hint" id="unlock-btn" type="button">
+            <span class="chev" aria-hidden="true"></span>
+            Swipe up to explore
+          </button>
+          <div class="home-indicator" aria-hidden="true"></div>
+        </section>
+
+        <!-- 2. HOME SCREEN -->
+        <main class="home" id="home" aria-label="Home screen">
+          <h1 class="sr-only">Alley Wu's iPad home screen</h1>
+          <div class="home-layout">
+            <div class="widgets">
+              <section class="widget pop" style="--i:0" aria-labelledby="widget-title">
+                <p class="widget-kicker">Featured · On GitHub</p>
+                <h2 id="widget-title">Network SQL Assistant</h2>
+                <p>A learning project toward a text-to-SQL assistant for network monitoring.</p>
+                <div class="widget-art sql-art" aria-hidden="true">
+                  <span class="sa-q">Which links were down this week?</span>
+                  <span class="sa-sql"><b>SELECT</b> link, status <b>FROM</b> …</span>
+                  <span class="sa-rows"><i></i><i></i><i></i></span>
+                </div>
+                <div class="widget-actions">
+                  <a class="btn btn-primary btn-sm" href="#/projects/network-sql-assistant" data-launch>Open project</a>
+                  <a class="btn btn-ghost btn-sm" href="https://github.com/alley-w/Network-SQL-Assistant" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+                </div>
+              </section>
+            </div>
+            <div class="home-main">
+              <nav aria-label="Apps"><ul class="app-grid" id="app-grid"></ul></nav>
+              <section class="skill-tray pop" style="--i:1" id="skill-tray" aria-labelledby="skill-tray-hint">
+                <p class="skill-tray-hint" id="skill-tray-hint">Drag a skill onto the thought bubble, or tap one</p>
+                <ul class="skill-chips" id="skill-chips"></ul>
+              </section>
+            </div>
+          </div>
+          <nav class="dock pop" style="--i:8" aria-label="Dock"><ul id="dock"></ul></nav>
+        </main>
+
+        <!-- 3. APP PANEL -->
+        <div class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" hidden>
+          <div class="panel-bar">
+            <a class="panel-btn" id="panel-home" href="#/home"></a>
+            <a class="panel-btn" id="panel-back" href="#/projects" hidden></a>
+            <h2 class="panel-title" id="panel-title" tabindex="-1">App</h2>
+            <span class="panel-bar-end" id="panel-bar-end"></span>
+          </div>
+          <div class="panel-body" id="panel-body"></div>
+        </div>
+
+        <!-- MOCHI, the guide: original sheet bundled at public/pets/mochi/, animations in app.js (PET_ANIMS) -->
+        <aside class="guide" id="guide" aria-label="Alley's guide">
+          <div class="thought" id="thought" aria-hidden="true"><span class="thought-dots"></span></div>
+          <div class="thought-cluster" id="thought-cluster" role="region" aria-label="Where Alley used this skill" hidden></div>
+          <p class="sr-only" id="thought-live" aria-live="polite"></p>
+          <div class="bubble" id="bubble" hidden>
+            <p class="bubble-text" id="bubble-text" aria-live="polite"></p>
+            <div class="bubble-actions" id="bubble-actions"></div>
+            <button class="bubble-hide" id="bubble-hide" type="button">Hide guide</button>
+          </div>
+          <button class="pet-btn" id="pet-btn" type="button" aria-expanded="false" aria-controls="bubble" aria-label="Guide: show message">
+            <span class="pet" id="pet" aria-hidden="true"></span>
+          </button>
+        </aside>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="lib/projects.js?v=31"></script>
+  <script src="lib/guide.js?v=31"></script>
+  <script src="app.js?v=31"></script>
+</body>
+</html>
